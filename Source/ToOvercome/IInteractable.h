@@ -1,7 +1,5 @@
 #pragma once
 
-#include "CoreMinimal.h"
-#include "UObject/Interface.h"
 #include "IInteractable.generated.h"
 
 UINTERFACE(MinimalAPI, Blueprintable)
@@ -15,8 +13,8 @@ class IInteractable
 	GENERATED_BODY()
 	
 public:
-	void OnStartFocusing();
-	void OnEndFocusing();
-	void OnInteraction();
+	virtual void OnStartFocusing();
+	virtual void OnEndFocusing();
+	virtual void OnInteraction();
 
 };

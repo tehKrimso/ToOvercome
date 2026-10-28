@@ -1,0 +1,59 @@
+// Fill out your copyright notice in the Description page of Project Settings.
+
+
+#include "InteractionProvider.h"
+
+#include "Kismet/GameplayStatics.h"
+#include "InteractableBase.h"
+
+// Sets default values for this component's properties
+UInteractionProvider::UInteractionProvider()
+{
+	// Set this component to be initialized when the game starts, and to be ticked every frame.  You can turn these features
+	// off to improve performance if you don't need them.
+	PrimaryComponentTick.bCanEverTick = true;
+
+	// ...
+}
+
+
+// Called when the game starts
+void UInteractionProvider::BeginPlay()
+{
+	Super::BeginPlay();
+	
+	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	
+}
+
+
+// Called every frame
+void UInteractionProvider::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	
+	if (PlayerController)
+	{
+		FVector PovLocation;
+		FRotator PovRotation;
+		PlayerController->GetPlayerViewPoint(PovLocation, PovRotation);
+		
+		FVector EndFocusLocation = PovLocation + PovRotation.Vector() * FocusingDistance;
+		
+		FCollisionQueryParams CollisionParams;
+		CollisionParams.AddIgnoredActor(GetOwner());
+		
+		FHitResult HitResult;
+		
+		bool IsHit = GetWorld()->LineTraceSingleByChannel(HitResult, PovLocation, EndFocusLocation, ECC_GameTraceChannel2,CollisionParams);
+		
+		if (IsHit)
+		{
+			if (HitResult.GetActor()->Implements<UInteractable>())
+			{
+				UE_LOG(LogTemp, Display, TEXT("Focusing on interactable: %s"), *HitResult.GetActor()->GetName());
+			}
+		}
+	}
+}
+
