@@ -43,6 +43,6 @@ void AInteractableBase::OnEndFocusing()
 
 void AInteractableBase::OnInteraction()
 {
-	
+	UE_LOG(LogTemp, Display, TEXT("Interacting with: %s"), *GetActorNameOrLabel());
 }
 

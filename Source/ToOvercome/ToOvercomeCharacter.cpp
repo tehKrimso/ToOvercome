@@ -9,6 +9,8 @@
 #include "InputActionValue.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "ToOvercome.h"
+#include "InteractionProvider.h"
+
 
 AToOvercomeCharacter::AToOvercomeCharacter()
 {
@@ -42,6 +44,9 @@ AToOvercomeCharacter::AToOvercomeCharacter()
 	// Configure character movement
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
 	GetCharacterMovement()->AirControl = 0.5f;
+	
+	InteractionProvider = CreateDefaultSubobject<UInteractionProvider>(TEXT("Interaction Provider"));
+	//InteractionProvider->SetPlayerController(this);?
 }
 
 void AToOvercomeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -59,6 +64,9 @@ void AToOvercomeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 		// Looking/Aiming
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &AToOvercomeCharacter::LookInput);
 		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AToOvercomeCharacter::LookInput);
+		
+		// Interaction
+		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &AToOvercomeCharacter::Interact);
 	}
 	else
 	{
@@ -117,4 +125,12 @@ void AToOvercomeCharacter::DoJumpEnd()
 {
 	// pass StopJumping to the character
 	StopJumping();
+}
+
+void AToOvercomeCharacter::Interact()
+{
+	if (InteractionProvider)
+	{
+		InteractionProvider->TryToInteract();
+	}
 }

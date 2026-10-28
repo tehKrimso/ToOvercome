@@ -49,6 +49,9 @@ protected:
 	UPROPERTY(EditAnywhere, Category ="Input")
 	class UInputAction* MouseLookAction;
 	
+	UPROPERTY(EditAnywhere, Category ="Input")
+	class UInputAction* InteractAction;
+	
 public:
 	AToOvercomeCharacter();
 
@@ -75,6 +78,12 @@ protected:
 	/** Handles jump end inputs from either controls or UI interfaces */
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoJumpEnd();
+	
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void Interact();
+	
+	UPROPERTY(EditAnywhere)
+	class UInteractionProvider* InteractionProvider;
 
 protected:
 

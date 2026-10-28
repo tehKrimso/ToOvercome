@@ -21,16 +21,18 @@ protected:
 	virtual void BeginPlay() override;
 	
 	APlayerController* PlayerController;
-	
+
 	class AInteractableBase* CurrentFocusedInteractable;
 
-public:	
+public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
-		
+
 	UPROPERTY(EditAnywhere, Category ="Input")
 	float FocusingDistance = 1000.0f;
-	
+
 	UPROPERTY(EditAnywhere, Category ="Input")
 	float InteractionDistance = 200.0f;
+	
+	bool TryToInteract();
 };

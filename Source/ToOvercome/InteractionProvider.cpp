@@ -77,3 +77,22 @@ void UInteractionProvider::TickComponent(float DeltaTime, ELevelTick TickType, F
 	}
 }
 
+bool UInteractionProvider::TryToInteract()
+{
+	if (!CurrentFocusedInteractable)
+	{
+		return false;
+	}
+		
+	
+	float Distance = FVector::Distance(GetOwner()->GetActorLocation(), CurrentFocusedInteractable->GetActorLocation());
+	
+	if (Distance >= InteractionDistance)
+	{
+		return false;
+	}
+	
+	CurrentFocusedInteractable->OnInteraction();
+	return true;
+}
+
