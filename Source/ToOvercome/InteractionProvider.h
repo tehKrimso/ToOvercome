@@ -21,6 +21,8 @@ protected:
 	virtual void BeginPlay() override;
 	
 	APlayerController* PlayerController;
+	
+	class AInteractableBase* CurrentFocusedInteractable;
 
 public:	
 	// Called every frame

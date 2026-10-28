@@ -49,9 +49,29 @@ void UInteractionProvider::TickComponent(float DeltaTime, ELevelTick TickType, F
 		
 		if (IsHit)
 		{
-			if (HitResult.GetActor()->Implements<UInteractable>())
+			AInteractableBase* HitInteractable = Cast<AInteractableBase>(HitResult.GetActor());
+			
+			if (HitInteractable)
 			{
-				UE_LOG(LogTemp, Display, TEXT("Focusing on interactable: %s"), *HitResult.GetActor()->GetName());
+				
+				if (CurrentFocusedInteractable != HitInteractable)
+				{
+					if (CurrentFocusedInteractable)
+					{
+						CurrentFocusedInteractable->OnEndFocusing();
+					}
+					
+					CurrentFocusedInteractable = HitInteractable;
+					CurrentFocusedInteractable->OnStartFocusing();
+				}
+			}
+		}
+		else
+		{
+			if (CurrentFocusedInteractable)
+			{
+				CurrentFocusedInteractable->OnEndFocusing();
+				CurrentFocusedInteractable = nullptr;
 			}
 		}
 	}

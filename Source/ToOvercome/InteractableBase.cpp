@@ -33,12 +33,12 @@ void AInteractableBase::Tick(float DeltaTime)
 
 void AInteractableBase::OnStartFocusing()
 {
-	
+	UE_LOG(LogTemp, Display, TEXT("Start Focusing on interactable: %s"), *GetActorNameOrLabel());
 }
 
 void AInteractableBase::OnEndFocusing()
 {
-	
+	UE_LOG(LogTemp, Display, TEXT("End Focusing on interactable: %s"), *GetActorNameOrLabel());
 }
 
 void AInteractableBase::OnInteraction()
