@@ -22,7 +22,7 @@ void UInteractionProvider::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	PlayerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	OwnerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
 	
 }
 
@@ -32,11 +32,11 @@ void UInteractionProvider::TickComponent(float DeltaTime, ELevelTick TickType, F
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	
-	if (PlayerController)
+	if (OwnerController)
 	{
 		FVector PovLocation;
 		FRotator PovRotation;
-		PlayerController->GetPlayerViewPoint(PovLocation, PovRotation);
+		OwnerController->GetPlayerViewPoint(PovLocation, PovRotation);
 		
 		FVector EndFocusLocation = PovLocation + PovRotation.Vector() * FocusingDistance;
 		
@@ -75,6 +75,11 @@ void UInteractionProvider::TickComponent(float DeltaTime, ELevelTick TickType, F
 			}
 		}
 	}
+}
+
+void UInteractionProvider::SetHoldPoint(USceneComponent* HoldPointComp)
+{
+	HoldPoint = HoldPointComp;
 }
 
 bool UInteractionProvider::TryToInteract()

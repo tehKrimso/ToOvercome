@@ -20,14 +20,17 @@ protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 	
-	APlayerController* PlayerController;
+	APlayerController* OwnerController;
 
 	class AInteractableBase* CurrentFocusedInteractable;
+	USceneComponent* HoldPoint;
 
 public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
+	void SetHoldPoint(USceneComponent* HoldPointComp);
+	
 	UPROPERTY(EditAnywhere, Category ="Input")
 	float FocusingDistance = 1000.0f;
 

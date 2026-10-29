@@ -45,8 +45,11 @@ AToOvercomeCharacter::AToOvercomeCharacter()
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
 	GetCharacterMovement()->AirControl = 0.5f;
 	
+	HoldPoint = CreateDefaultSubobject<USceneComponent>(TEXT("HoldPoint"));
+	HoldPoint->SetupAttachment(FirstPersonCameraComponent);
+	
 	InteractionProvider = CreateDefaultSubobject<UInteractionProvider>(TEXT("Interaction Provider"));
-	//InteractionProvider->SetPlayerController(this);?
+	InteractionProvider->SetHoldPoint(HoldPoint);
 }
 
 void AToOvercomeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
