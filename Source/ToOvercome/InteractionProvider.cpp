@@ -98,6 +98,10 @@ bool UInteractionProvider::TryToInteract()
 	}
 	
 	CurrentFocusedInteractable->OnInteraction();
+	
+	//Temp
+	CurrentFocusedInteractable->AttachToComponent(HoldPoint, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+	
 	return true;
 }
 
