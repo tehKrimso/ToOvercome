@@ -15,6 +15,6 @@ class IInteractable
 public:
 	virtual void OnStartFocusing();
 	virtual void OnEndFocusing();
-	virtual void OnInteraction();
-
+	virtual void OnInteractionStart() = 0;
+	virtual void OnInteractionEnd() = 0;
 };

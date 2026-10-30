@@ -8,6 +8,10 @@ void IInteractable::OnEndFocusing()
 {
 }
 
-void IInteractable::OnInteraction()
+void IInteractable::OnInteractionStart()
+{
+}
+
+void IInteractable::OnInteractionEnd()
 {
 }

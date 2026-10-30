@@ -41,8 +41,15 @@ void AInteractableBase::OnEndFocusing()
 	UE_LOG(LogTemp, Display, TEXT("End Focusing on interactable: %s"), *GetActorNameOrLabel());
 }
 
-void AInteractableBase::OnInteraction()
+void AInteractableBase::OnInteractionStart()
 {
-	UE_LOG(LogTemp, Display, TEXT("Interacting with: %s"), *GetActorNameOrLabel());
+	UE_LOG(LogTemp, Display, TEXT("Interacting start with: %s"), *GetActorNameOrLabel());
+	IsActive = true;
+}
+
+void AInteractableBase::OnInteractionEnd()
+{
+	UE_LOG(LogTemp, Display, TEXT("Interacting end with: %s"), *GetActorNameOrLabel());
+	IsActive = false;
 }
 

@@ -25,12 +25,16 @@ protected:
 	
 	UPROPERTY(EditAnywhere)
 	UStaticMeshComponent* Mesh;
+	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
+	bool IsActive = false;
 
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	virtual void OnStartFocusing() override;
 	virtual void OnEndFocusing() override;
-	virtual void OnInteraction() override;
+	virtual void OnInteractionStart() override;
+	virtual void OnInteractionEnd() override;
 
 };

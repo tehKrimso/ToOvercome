@@ -97,10 +97,11 @@ bool UInteractionProvider::TryToInteract()
 		return false;
 	}
 	
-	CurrentFocusedInteractable->OnInteraction();
+	CurrentFocusedInteractable->OnInteractionStart();
+	//CurrentFocusedInteractable->OnEndFocusing();
 	
 	//Temp
-	CurrentFocusedInteractable->AttachToComponent(HoldPoint, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+	//CurrentFocusedInteractable->AttachToComponent(HoldPoint, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
 	
 	return true;
 }
