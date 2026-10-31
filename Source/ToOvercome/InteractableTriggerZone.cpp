@@ -30,10 +30,16 @@ void AInteractableTriggerZone::OnOverlapEnd(UPrimitiveComponent* OverlappedCompo
 
 void AInteractableTriggerZone::OnInteractionStart()
 {
-	Super::OnInteractionStart();
+	InteractionActorsCount++;
+	
+	Super::OnInteractionStart(); //IsActive = true
 }
 
 void AInteractableTriggerZone::OnInteractionEnd()
 {
-	Super::OnInteractionEnd();
+	InteractionActorsCount--;
+	if (InteractionActorsCount <= 0)
+	{
+		Super::OnInteractionEnd(); //IsActive = false
+	}
 }
