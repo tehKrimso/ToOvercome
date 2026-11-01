@@ -89,6 +89,16 @@ bool UInteractionProvider::TryToInteract()
 {
 	//for object grab
 	//check if hands empty
+	if (HoldingInteractable)
+	{
+		HoldingInteractable->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
+		HoldingInteractable->OnInteractionEnd();
+		HoldingInteractable = nullptr;
+		
+		return true;
+	}
+	
+	
 	
 	FVector PovLocation;
 	FRotator PovRotation;
@@ -106,6 +116,13 @@ bool UInteractionProvider::TryToInteract()
 		if (APlayerInputInteractable* HitInteractable = Cast<APlayerInputInteractable>(HitResult.GetActor()))
 		{
 			HitInteractable->OnInteractionStart();
+			
+			if (!HoldingInteractable && HitInteractable->IsGrabbable)
+			{
+				HoldingInteractable = HitInteractable;
+				HoldingInteractable->AttachToComponent(HoldPoint, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+			}
+			
 			return true;
 		}
 	}

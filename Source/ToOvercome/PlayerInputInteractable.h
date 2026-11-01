@@ -19,4 +19,8 @@ public:
 protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	class UPlayerFocus* PlayerFocusComp;
+	
+public:
+	UPROPERTY(EditAnywhere)
+	bool IsGrabbable;
 };

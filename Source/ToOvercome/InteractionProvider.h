@@ -25,6 +25,8 @@ protected:
 	class UPlayerFocus* CurrentFocusedObject;
 	USceneComponent* HoldPoint;
 	
+	class APlayerInputInteractable* HoldingInteractable; 
+	
 	void CheckPlayerFocus();
 
 public:
