@@ -34,13 +34,13 @@ void UPlayerFocus::TickComponent(float DeltaTime, ELevelTick TickType, FActorCom
 
 void UPlayerFocus::OnStartFocusing()
 {
-	UE_LOG(LogTemp, Display, TEXT("Start Focusing on interactable: %s"), *GetOwner()->GetActorNameOrLabel());
+	UE_LOG(LogTemp, Display, TEXT("Start Focusing on : %s"), *GetOwner()->GetActorNameOrLabel());
 	IsFocusedOn = true;
 }
 
 void UPlayerFocus::OnEndFocusing()
 {
-	UE_LOG(LogTemp, Display, TEXT("End Focusing on interactable: %s"), *GetOwner()->GetActorNameOrLabel());
+	UE_LOG(LogTemp, Display, TEXT("End Focusing on : %s"), *GetOwner()->GetActorNameOrLabel());
 	IsFocusedOn = false;
 }
 
