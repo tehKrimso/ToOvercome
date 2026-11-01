@@ -25,10 +25,7 @@ protected:
 	virtual void BeginPlay() override;
 	
 	UPROPERTY(EditAnywhere)
-	USceneComponent* Root;
-	
-	UPROPERTY(EditAnywhere)
-	UStaticMeshComponent* Mesh;
+	UStaticMeshComponent* Root;
 	
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
 	bool IsActive = false;

@@ -23,4 +23,7 @@ protected:
 public:
 	UPROPERTY(EditAnywhere)
 	bool IsGrabbable;
+	
+	void Grab(USceneComponent* AttachmentPoint);
+	void Drop();
 };

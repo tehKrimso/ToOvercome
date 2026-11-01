@@ -91,7 +91,7 @@ bool UInteractionProvider::TryToInteract()
 	//check if hands empty
 	if (HoldingInteractable)
 	{
-		HoldingInteractable->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
+		HoldingInteractable->Drop();
 		HoldingInteractable->OnInteractionEnd();
 		HoldingInteractable = nullptr;
 		
@@ -120,7 +120,7 @@ bool UInteractionProvider::TryToInteract()
 			if (!HoldingInteractable && HitInteractable->IsGrabbable)
 			{
 				HoldingInteractable = HitInteractable;
-				HoldingInteractable->AttachToComponent(HoldPoint, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+				HoldingInteractable->Grab(HoldPoint);
 			}
 			
 			return true;
