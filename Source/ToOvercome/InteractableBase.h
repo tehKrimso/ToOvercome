@@ -7,10 +7,14 @@
 #include "GameFramework/Actor.h"
 #include "InteractableBase.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnActivationStateChange, bool, IsActiveState);
+
+
 UCLASS()
 class TOOVERCOME_API AInteractableBase : public AActor, public IInteractable
 {
 	GENERATED_BODY()
+	
 	
 public:	
 	// Sets default values for this actor's properties
@@ -36,5 +40,8 @@ public:
 	virtual void OnEndFocusing() override;
 	virtual void OnInteractionStart() override;
 	virtual void OnInteractionEnd() override;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintAssignable)
+	FOnActivationStateChange OnActivationStateChange;
 
 };

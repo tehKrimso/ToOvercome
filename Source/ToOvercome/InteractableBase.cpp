@@ -45,11 +45,21 @@ void AInteractableBase::OnInteractionStart()
 {
 	UE_LOG(LogTemp, Display, TEXT("Interacting start with: %s"), *GetActorNameOrLabel());
 	IsActive = true;
+	
+	if (OnActivationStateChange.IsBound()) //Separate function?
+	{
+		OnActivationStateChange.Broadcast(IsActive);
+	}
 }
 
 void AInteractableBase::OnInteractionEnd()
 {
 	UE_LOG(LogTemp, Display, TEXT("Interacting end with: %s"), *GetActorNameOrLabel());
 	IsActive = false;
+	
+	if (OnActivationStateChange.IsBound())
+	{
+		OnActivationStateChange.Broadcast(IsActive);
+	}
 }
 

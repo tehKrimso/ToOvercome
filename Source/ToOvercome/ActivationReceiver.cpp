@@ -3,6 +3,8 @@
 
 #include "ActivationReceiver.h"
 
+#include "InteractableBase.h"
+
 // Sets default values for this component's properties
 UActivationReceiver::UActivationReceiver()
 {
@@ -24,8 +26,14 @@ void UActivationReceiver::BeginPlay()
 		UE_LOG(LogTemp, Warning, TEXT("Trigger is NULL at %s"), *GetOwner()->GetActorNameOrLabel());
 	}
 	
+	Trigger->OnActivationStateChange.AddDynamic(this, &UActivationReceiver::OnTriggerStateChange);
 }
 
+
+void UActivationReceiver::OnTriggerStateChange(bool IsActive)
+{
+	UE_LOG(LogTemp, Display, TEXT("%s triggered from %s with value: %d"), *GetOwner()->GetActorNameOrLabel(), *Trigger->GetActorNameOrLabel(), IsActive);
+}
 
 // Called every frame
 void UActivationReceiver::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
