@@ -4,7 +4,7 @@
 #include "InteractionProvider.h"
 
 #include "Kismet/GameplayStatics.h"
-#include "InteractableBase.h"
+#include "PlayerFocus.h"
 
 // Sets default values for this component's properties
 UInteractionProvider::UInteractionProvider()
@@ -23,6 +23,10 @@ void UInteractionProvider::BeginPlay()
 	Super::BeginPlay();
 	
 	OwnerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	if (!OwnerController)
+	{
+		UE_LOG(LogTemp, Error, TEXT("[InteractionProcider] No player controller found"));
+	}
 	
 }
 
@@ -32,47 +36,47 @@ void UInteractionProvider::TickComponent(float DeltaTime, ELevelTick TickType, F
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	
-	if (OwnerController)
+	CheckPlayerFocus();
+}
+
+void UInteractionProvider::CheckPlayerFocus()
+{
+	FVector PovLocation;
+	FRotator PovRotation;
+	OwnerController->GetPlayerViewPoint(PovLocation, PovRotation);
+		
+	FVector EndFocusLocation = PovLocation + PovRotation.Vector() * FocusingDistance;
+		
+	FCollisionQueryParams CollisionParams;
+	CollisionParams.AddIgnoredActor(GetOwner());
+		
+	FHitResult HitResult;
+		
+	bool IsHit = GetWorld()->LineTraceSingleByChannel(HitResult, PovLocation, EndFocusLocation, ECC_GameTraceChannel3,CollisionParams);
+		
+	if (IsHit)
 	{
-		FVector PovLocation;
-		FRotator PovRotation;
-		OwnerController->GetPlayerViewPoint(PovLocation, PovRotation);
-		
-		FVector EndFocusLocation = PovLocation + PovRotation.Vector() * FocusingDistance;
-		
-		FCollisionQueryParams CollisionParams;
-		CollisionParams.AddIgnoredActor(GetOwner());
-		
-		FHitResult HitResult;
-		
-		bool IsHit = GetWorld()->LineTraceSingleByChannel(HitResult, PovLocation, EndFocusLocation, ECC_GameTraceChannel2,CollisionParams);
-		
-		if (IsHit)
+		if (UPlayerFocus* PlayerFocusComponent = HitResult.GetActor()->FindComponentByClass<UPlayerFocus>())
 		{
-			AInteractableBase* HitInteractable = Cast<AInteractableBase>(HitResult.GetActor());
-			
-			if (HitInteractable)
-			{
 				
-				if (CurrentFocusedInteractable != HitInteractable)
+			if (CurrentFocusedObject != PlayerFocusComponent)
+			{
+				if (CurrentFocusedObject)
 				{
-					if (CurrentFocusedInteractable)
-					{
-						CurrentFocusedInteractable->OnEndFocusing();
-					}
-					
-					CurrentFocusedInteractable = HitInteractable;
-					CurrentFocusedInteractable->OnStartFocusing();
+					CurrentFocusedObject->OnEndFocusing();
 				}
+					
+				CurrentFocusedObject = PlayerFocusComponent;
+				CurrentFocusedObject->OnStartFocusing();
 			}
 		}
-		else
+	}
+	else
+	{
+		if (CurrentFocusedObject)
 		{
-			if (CurrentFocusedInteractable)
-			{
-				CurrentFocusedInteractable->OnEndFocusing();
-				CurrentFocusedInteractable = nullptr;
-			}
+			CurrentFocusedObject->OnEndFocusing();
+			CurrentFocusedObject = nullptr;
 		}
 	}
 }
@@ -84,24 +88,15 @@ void UInteractionProvider::SetHoldPoint(USceneComponent* HoldPointComp)
 
 bool UInteractionProvider::TryToInteract()
 {
-	if (!CurrentFocusedInteractable)
+	//for object grab
+	//check if hands empty
+	//Interactable TraceChannel = ECC_GameTraceChannel3
+	
+	
+	if (!CurrentFocusedObject)
 	{
 		return false;
 	}
-		
-	
-	float Distance = FVector::Distance(GetOwner()->GetActorLocation(), CurrentFocusedInteractable->GetActorLocation());
-	
-	if (Distance >= InteractionDistance)
-	{
-		return false;
-	}
-	
-	CurrentFocusedInteractable->OnInteractionStart();
-	//CurrentFocusedInteractable->OnEndFocusing();
-	
-	//Temp
-	//CurrentFocusedInteractable->AttachToComponent(HoldPoint, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
 	
 	return true;
 }

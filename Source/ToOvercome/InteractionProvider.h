@@ -22,8 +22,10 @@ protected:
 	
 	APlayerController* OwnerController;
 
-	class AInteractableBase* CurrentFocusedInteractable;
+	class UPlayerFocus* CurrentFocusedObject;
 	USceneComponent* HoldPoint;
+	
+	void CheckPlayerFocus();
 
 public:
 	// Called every frame
