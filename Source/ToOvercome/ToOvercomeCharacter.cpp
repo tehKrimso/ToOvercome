@@ -132,8 +132,6 @@ void AToOvercomeCharacter::DoJumpEnd()
 
 void AToOvercomeCharacter::Interact()
 {
-	if (InteractionProvider)
-	{
-		InteractionProvider->TryToInteract();
-	}
+	//No pointer check as component initialized from constructor
+	InteractionProvider->TryToInteract();
 }

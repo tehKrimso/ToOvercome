@@ -5,6 +5,7 @@
 
 #include "Kismet/GameplayStatics.h"
 #include "PlayerFocus.h"
+#include "PlayerInputInteractable.h"
 
 // Sets default values for this component's properties
 UInteractionProvider::UInteractionProvider()
@@ -51,10 +52,8 @@ void UInteractionProvider::CheckPlayerFocus()
 	CollisionParams.AddIgnoredActor(GetOwner());
 		
 	FHitResult HitResult;
-		
-	bool IsHit = GetWorld()->LineTraceSingleByChannel(HitResult, PovLocation, EndFocusLocation, ECC_GameTraceChannel3,CollisionParams);
-		
-	if (IsHit)
+
+	if (GetWorld()->LineTraceSingleByChannel(HitResult, PovLocation, EndFocusLocation, ECC_GameTraceChannel3,CollisionParams))
 	{
 		if (UPlayerFocus* PlayerFocusComponent = HitResult.GetActor()->FindComponentByClass<UPlayerFocus>())
 		{
@@ -90,14 +89,27 @@ bool UInteractionProvider::TryToInteract()
 {
 	//for object grab
 	//check if hands empty
-	//Interactable TraceChannel = ECC_GameTraceChannel3
 	
-	
-	if (!CurrentFocusedObject)
+	FVector PovLocation;
+	FRotator PovRotation;
+	OwnerController->GetPlayerViewPoint(PovLocation, PovRotation);
+		
+	FVector EndFocusLocation = PovLocation + PovRotation.Vector() * InteractionDistance;
+		
+	FCollisionQueryParams CollisionParams;
+	CollisionParams.AddIgnoredActor(GetOwner());
+		
+	FHitResult HitResult;
+
+	if (GetWorld()->LineTraceSingleByChannel(HitResult, PovLocation, EndFocusLocation, ECC_GameTraceChannel2,CollisionParams))
 	{
-		return false;
+		if (APlayerInputInteractable* HitInteractable = Cast<APlayerInputInteractable>(HitResult.GetActor()))
+		{
+			HitInteractable->OnInteractionStart();
+			return true;
+		}
 	}
 	
-	return true;
+	return false;
 }
 
