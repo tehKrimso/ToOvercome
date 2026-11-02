@@ -26,4 +26,5 @@ public:
 	
 	void Grab(USceneComponent* AttachmentPoint);
 	void Drop();
+	void ThrowWithImpulse(FVector Impulse);
 };

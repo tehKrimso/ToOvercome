@@ -20,3 +20,9 @@ void APlayerInputInteractable::Drop()
 	DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
 	Root->SetSimulatePhysics(true);
 }
+
+void APlayerInputInteractable::ThrowWithImpulse(FVector Impulse)
+{
+	UE_LOG(LogTemp, Warning, TEXT("ThrowWithImpulse"));
+	Root->AddImpulse(Impulse);
+}

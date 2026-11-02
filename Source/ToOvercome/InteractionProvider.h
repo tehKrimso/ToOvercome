@@ -16,6 +16,9 @@ public:
 	// Sets default values for this component's properties
 	UInteractionProvider();
 
+private:
+	void ReleaseHoldingObject();
+
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
@@ -40,6 +43,9 @@ public:
 
 	UPROPERTY(EditAnywhere, Category ="Input")
 	float InteractionDistance = 200.0f;
+	
+	UPROPERTY(EditAnywhere)
+	float ThrowImpulseForce = 1000.0f;
 	
 	bool TryToInteract();
 	bool TryToAlternativeInteract();

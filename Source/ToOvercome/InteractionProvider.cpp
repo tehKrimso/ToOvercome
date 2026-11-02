@@ -6,6 +6,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "PlayerFocus.h"
 #include "PlayerInputInteractable.h"
+#include "Math/UnitConversion.h"
 
 // Sets default values for this component's properties
 UInteractionProvider::UInteractionProvider()
@@ -15,6 +16,12 @@ UInteractionProvider::UInteractionProvider()
 	PrimaryComponentTick.bCanEverTick = true;
 
 	// ...
+}
+
+void UInteractionProvider::ReleaseHoldingObject()
+{
+	HoldingInteractable->Drop();
+	HoldingInteractable->OnInteractionEnd();
 }
 
 
@@ -87,18 +94,12 @@ void UInteractionProvider::SetHoldPoint(USceneComponent* HoldPointComp)
 
 bool UInteractionProvider::TryToInteract()
 {
-	//for object grab
-	//check if hands empty
 	if (HoldingInteractable)
 	{
-		HoldingInteractable->Drop();
-		HoldingInteractable->OnInteractionEnd();
+		ReleaseHoldingObject();
 		HoldingInteractable = nullptr;
-		
 		return true;
 	}
-	
-	
 	
 	FVector PovLocation;
 	FRotator PovRotation;
@@ -132,8 +133,15 @@ bool UInteractionProvider::TryToInteract()
 
 bool UInteractionProvider::TryToAlternativeInteract()
 {
-	//TODO
-	UE_LOG(LogTemp,Display,TEXT("[InteractionProvider] TryToAlternativeInteract()"));
+	if (HoldingInteractable)
+	{
+		
+		ReleaseHoldingObject();
+		HoldingInteractable->ThrowWithImpulse(HoldingInteractable->GetActorForwardVector() * ThrowImpulseForce);
+		HoldingInteractable = nullptr;
+		return true;
+	}
+	
 	return true;
 }
 
