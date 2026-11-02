@@ -55,6 +55,9 @@ protected:
 	UPROPERTY(EditAnywhere, Category ="Input")
 	class UInputAction* InteractAction;
 	
+	UPROPERTY(EditAnywhere, Category ="Input")
+	class UInputAction* AlternativeInteractAction;
+	
 public:
 	AToOvercomeCharacter();
 
@@ -84,6 +87,9 @@ protected:
 	
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void Interact();
+	
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void AlternativeInteract();
 	
 	UPROPERTY(EditAnywhere)
 	class UInteractionProvider* InteractionProvider;

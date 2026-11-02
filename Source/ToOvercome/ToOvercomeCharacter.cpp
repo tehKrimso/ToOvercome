@@ -70,6 +70,7 @@ void AToOvercomeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 		
 		// Interaction
 		EnhancedInputComponent->BindAction(InteractAction, ETriggerEvent::Started, this, &AToOvercomeCharacter::Interact);
+		EnhancedInputComponent->BindAction(AlternativeInteractAction, ETriggerEvent::Started, this, &AToOvercomeCharacter::AlternativeInteract);
 	}
 	else
 	{
@@ -134,4 +135,10 @@ void AToOvercomeCharacter::Interact()
 {
 	//No pointer check as component initialized from constructor
 	InteractionProvider->TryToInteract();
+}
+
+void AToOvercomeCharacter::AlternativeInteract()
+{
+	//No pointer check as component initialized from constructor
+	InteractionProvider->TryToAlternativeInteract();
 }

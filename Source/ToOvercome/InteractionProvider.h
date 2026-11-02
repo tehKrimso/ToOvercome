@@ -42,4 +42,5 @@ public:
 	float InteractionDistance = 200.0f;
 	
 	bool TryToInteract();
+	bool TryToAlternativeInteract();
 };

@@ -130,3 +130,10 @@ bool UInteractionProvider::TryToInteract()
 	return false;
 }
 
+bool UInteractionProvider::TryToAlternativeInteract()
+{
+	//TODO
+	UE_LOG(LogTemp,Display,TEXT("[InteractionProvider] TryToAlternativeInteract()"));
+	return true;
+}
+
