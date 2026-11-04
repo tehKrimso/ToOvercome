@@ -24,6 +24,9 @@ protected:
 	bool IsTriggered;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	bool IsOneTimeActivation;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	class AInteractableBase* Trigger;
 	
 	UFUNCTION()

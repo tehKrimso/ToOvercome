@@ -34,6 +34,10 @@ void UActivationReceiver::OnTriggerStateChange(bool IsActive)
 {
 	UE_LOG(LogTemp, Display, TEXT("%s triggered from %s with value: %d"), *GetOwner()->GetActorNameOrLabel(), *Trigger->GetActorNameOrLabel(), IsActive);
 	IsTriggered = IsActive;
+	if (IsOneTimeActivation)
+	{
+		Trigger->OnActivationStateChange.RemoveDynamic(this, &UActivationReceiver::OnTriggerStateChange);
+	}
 }
 
 // Called every frame
