@@ -33,6 +33,7 @@ void UActivationReceiver::BeginPlay()
 void UActivationReceiver::OnTriggerStateChange(bool IsActive)
 {
 	UE_LOG(LogTemp, Display, TEXT("%s triggered from %s with value: %d"), *GetOwner()->GetActorNameOrLabel(), *Trigger->GetActorNameOrLabel(), IsActive);
+	IsTriggered = IsActive;
 }
 
 // Called every frame

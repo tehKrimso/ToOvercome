@@ -20,11 +20,14 @@ protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
+	bool IsTriggered;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	class AInteractableBase* Trigger;
 	
 	UFUNCTION()
-	void OnTriggerStateChange(bool IsActive);
+	virtual void OnTriggerStateChange(bool IsActive);
 
 public:	
 	// Called every frame
