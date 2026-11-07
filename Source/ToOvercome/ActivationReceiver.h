@@ -7,7 +7,7 @@
 #include "ActivationReceiver.generated.h"
 
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS( ClassGroup=(ActivationReceiver), meta=(BlueprintSpawnableComponent) )
 class TOOVERCOME_API UActivationReceiver : public UActorComponent
 {
 	GENERATED_BODY()

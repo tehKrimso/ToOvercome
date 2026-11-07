@@ -12,7 +12,7 @@
 /**
  * 
  */
-UCLASS()
+UCLASS( ClassGroup=(ActivationReceiver), meta=(BlueprintSpawnableComponent) )
 class TOOVERCOME_API UPlayEffects : public UActivationReceiver
 {
 	GENERATED_BODY()
@@ -21,15 +21,20 @@ public:
 	
 	//Sound Component
 	//VFX Component 
-	// is OneTime?
+
 protected:
+	
+	virtual void BeginPlay() override;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	USoundBase* SoundEffect;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	UNiagaraSystem* VfxComponent;
-
-public:
+	UNiagaraSystem* VisualEffect;
+	
 	void PlaySound();
 	void PlayVfx();
+	
+	virtual void OnTriggerStateChange(bool IsActive) override;
+	
 };

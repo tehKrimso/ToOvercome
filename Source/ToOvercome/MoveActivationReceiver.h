@@ -9,7 +9,7 @@
 /**
  * 
  */
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS( ClassGroup=(ActivationReceiver), meta=(BlueprintSpawnableComponent) )
 class TOOVERCOME_API UMoveActivationReceiver : public UActivationReceiver
 {
 	GENERATED_BODY()
