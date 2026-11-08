@@ -8,12 +8,12 @@
 
 UPlayEffects::UPlayEffects()
 {
-	//?
 }
 
 void UPlayEffects::BeginPlay()
 {
 	Super::BeginPlay();
+	
 	if (!SoundEffect)
 	{
 		UE_LOG(LogTemp, Error, TEXT("No sound effect setup for PlayEffect component on %s!"), *GetOwner()->GetActorNameOrLabel());
@@ -30,9 +30,8 @@ void UPlayEffects::OnTriggerStateChange(bool IsActive)
 	Super::OnTriggerStateChange(IsActive);
 	
 	//SeparateEffects for start or end?
-	UE_LOG(LogTemp, Error, TEXT("STATE CHANGE PlayEffect component on %s!"), *GetOwner()->GetActorNameOrLabel());
-	//PlaySound();
-	//PlayVfx();
+	PlaySound();
+	PlayVfx();
 	//Trail or activatableComponent?
 }
 
