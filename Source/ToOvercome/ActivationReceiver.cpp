@@ -23,7 +23,8 @@ void UActivationReceiver::BeginPlay()
 
 	if (!Trigger)
 	{
-		UE_LOG(LogTemp, Warning, TEXT("Trigger is NULL at %s"), *GetOwner()->GetActorNameOrLabel());
+		UE_LOG(LogTemp, Error, TEXT("Trigger is NULL at %s"), *GetOwner()->GetActorNameOrLabel());
+		return;
 	}
 	
 	Trigger->OnActivationStateChange.AddDynamic(this, &UActivationReceiver::OnTriggerStateChange);
