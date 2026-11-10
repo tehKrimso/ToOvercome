@@ -4,6 +4,9 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
+
+#include "ToOvercome_UI.h"
+
 #include "ToOvercomePlayerController.generated.h"
 
 class UInputMappingContext;
@@ -54,4 +57,10 @@ protected:
 
 	/** Returns true if the player should use UMG touch controls */
 	bool ShouldUseTouchControls() const;
+	
+	UPROPERTY(EditAnywhere)
+    TSubclassOf<UToOvercome_UI> HUDWidgetClass;
+    	
+    UPROPERTY(VisibleAnywhere)
+    UToOvercome_UI* HUDWidget;
 };

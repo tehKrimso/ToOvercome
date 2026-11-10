@@ -39,6 +39,17 @@ void AToOvercomePlayerController::BeginPlay()
 		}
 
 	}
+	
+	HUDWidget = CreateWidget<UToOvercome_UI>(this, HUDWidgetClass);
+	if (HUDWidget)
+	{
+		UE_LOG(LogToOvercome, Warning, TEXT("Spawn HUD Widget."));
+		HUDWidget->AddToPlayerScreen();
+	} 
+	else
+	{
+		UE_LOG(LogToOvercome, Warning, TEXT("Cant spawn HUD Widget."));
+	}
 }
 
 void AToOvercomePlayerController::SetupInputComponent()
