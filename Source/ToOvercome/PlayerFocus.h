@@ -29,4 +29,7 @@ public:
 
 	virtual void OnStartFocusing();
 	virtual void OnEndFocusing();
+
+	void SetIsFocusingAllowed(bool NewIsFocusingAllowed);
+	virtual void SetActive(bool bNewActive, bool bReset=false) override;
 };

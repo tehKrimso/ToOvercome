@@ -18,7 +18,8 @@ UPlayerFocus::UPlayerFocus()
 void UPlayerFocus::BeginPlay()
 {
 	Super::BeginPlay();
-
+	
+	SetActive(true);
 	// ...
 	
 }
@@ -34,6 +35,11 @@ void UPlayerFocus::TickComponent(float DeltaTime, ELevelTick TickType, FActorCom
 
 void UPlayerFocus::OnStartFocusing()
 {
+	if (!IsActive())
+	{
+		return;
+	}
+	
 	UE_LOG(LogTemp, Display, TEXT("Start Focusing on : %s"), *GetOwner()->GetActorNameOrLabel());
 	IsFocusedOn = true;
 }
@@ -42,5 +48,20 @@ void UPlayerFocus::OnEndFocusing()
 {
 	UE_LOG(LogTemp, Display, TEXT("End Focusing on : %s"), *GetOwner()->GetActorNameOrLabel());
 	IsFocusedOn = false;
+}
+
+	
+
+void UPlayerFocus::SetIsFocusingAllowed(bool NewIsFocusingAllowed)
+{
+	// IsFocusingAllowed = NewIsFocusingAllowed;
+	// if (!IsFocusingAllowed)
+	// 	OnEndFocusing();
+}
+
+void UPlayerFocus::SetActive(bool bNewActive, bool bReset)
+{
+	Super::SetActive(bNewActive, bReset);
+	OnEndFocusing();
 }
 

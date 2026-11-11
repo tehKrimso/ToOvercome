@@ -26,3 +26,22 @@ void APlayerInputInteractable::ThrowWithImpulse(FVector Impulse)
 	UE_LOG(LogTemp, Warning, TEXT("ThrowWithImpulse"));
 	Root->AddImpulse(Impulse);
 }
+
+void APlayerInputInteractable::OnInteractionStart()
+{
+	if (!IsInteractionAllowed)
+		return;
+	
+	Super::OnInteractionStart();
+	
+	if (IsSingleActivation)
+	{
+		IsInteractionAllowed = false;
+		PlayerFocusComp->SetActive(false);
+	}
+}
+
+void APlayerInputInteractable::OnInteractionEnd()
+{
+	Super::OnInteractionEnd();
+}

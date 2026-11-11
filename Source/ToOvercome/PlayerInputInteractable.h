@@ -20,11 +20,20 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	class UPlayerFocus* PlayerFocusComp;
 	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	bool IsInteractionAllowed = true;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	bool IsSingleActivation;
+
 public:
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	bool IsGrabbable;
 	
 	void Grab(USceneComponent* AttachmentPoint);
 	void Drop();
 	void ThrowWithImpulse(FVector Impulse);
+	
+	virtual void OnInteractionStart() override;
+	virtual void OnInteractionEnd() override;
 };
