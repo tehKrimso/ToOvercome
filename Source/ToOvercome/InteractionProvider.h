@@ -23,7 +23,7 @@ protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 	
-	APlayerController* OwnerController;
+	class AToOvercomePlayerController* OwnerController;
 
 	class UPlayerFocus* CurrentFocusedObject;
 	USceneComponent* HoldPoint;

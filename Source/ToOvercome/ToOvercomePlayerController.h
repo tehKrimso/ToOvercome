@@ -60,7 +60,8 @@ protected:
 	
 	UPROPERTY(EditAnywhere)
     TSubclassOf<UToOvercome_UI> HUDWidgetClass;
-    	
+	
+public:
     UPROPERTY(VisibleAnywhere)
     UToOvercome_UI* HUDWidget;
 };

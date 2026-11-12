@@ -6,6 +6,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "PlayerFocus.h"
 #include "PlayerInputInteractable.h"
+#include "ToOvercomePlayerController.h"
+//#include "ToOvercome_UI.h"
 #include "Math/UnitConversion.h"
 
 // Sets default values for this component's properties
@@ -30,10 +32,10 @@ void UInteractionProvider::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	OwnerController = UGameplayStatics::GetPlayerController(GetWorld(), 0);
+	OwnerController = Cast<AToOvercomePlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
 	if (!OwnerController)
 	{
-		UE_LOG(LogTemp, Error, TEXT("[InteractionProcider] No player controller found"));
+		UE_LOG(LogTemp, Error, TEXT("[InteractionProvider] No player controller found"));
 	}
 	
 }
@@ -70,10 +72,12 @@ void UInteractionProvider::CheckPlayerFocus()
 				if (CurrentFocusedObject)
 				{
 					CurrentFocusedObject->OnEndFocusing();
+					OwnerController->HUDWidget->SetFocusedState(false);
 				}
 					
 				CurrentFocusedObject = PlayerFocusComponent;
 				CurrentFocusedObject->OnStartFocusing();
+				OwnerController->HUDWidget->SetFocusedState(true);
 			}
 		}
 	}
@@ -82,6 +86,7 @@ void UInteractionProvider::CheckPlayerFocus()
 		if (CurrentFocusedObject)
 		{
 			CurrentFocusedObject->OnEndFocusing();
+			OwnerController->HUDWidget->SetFocusedState(false);
 			CurrentFocusedObject = nullptr;
 		}
 	}
