@@ -31,6 +31,9 @@ protected:
 	class APlayerInputInteractable* HoldingInteractable; 
 	
 	void CheckPlayerFocus();
+	
+	void StartFocusingOnObject(UPlayerFocus* PlayerFocus);
+	void EndFocusingOnObject();
 
 public:
 	// Called every frame

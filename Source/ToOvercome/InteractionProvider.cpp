@@ -68,28 +68,34 @@ void UInteractionProvider::CheckPlayerFocus()
 		if (UPlayerFocus* PlayerFocusComponent = HitResult.GetActor()->FindComponentByClass<UPlayerFocus>())
 		{
 				
-			if (CurrentFocusedObject != PlayerFocusComponent)
-			{
-				if (CurrentFocusedObject)
-				{
-					CurrentFocusedObject->OnEndFocusing();
-					OwnerController->HUDWidget->SetFocusedState(false);
-				}
-					
-				CurrentFocusedObject = PlayerFocusComponent;
-				CurrentFocusedObject->OnStartFocusing();
-				OwnerController->HUDWidget->SetFocusedState(true);
-			}
+			StartFocusingOnObject(PlayerFocusComponent);
 		}
 	}
 	else
 	{
-		if (CurrentFocusedObject)
-		{
-			CurrentFocusedObject->OnEndFocusing();
-			OwnerController->HUDWidget->SetFocusedState(false);
-			CurrentFocusedObject = nullptr;
-		}
+		EndFocusingOnObject();
+	}
+}
+
+void UInteractionProvider::StartFocusingOnObject(UPlayerFocus* PlayerFocus)
+{
+	if (CurrentFocusedObject != PlayerFocus)
+	{
+		EndFocusingOnObject();
+					
+		CurrentFocusedObject = PlayerFocus;
+		CurrentFocusedObject->OnStartFocusing();
+		OwnerController->HUDWidget->SetFocusedState(true);
+	}
+}
+
+void UInteractionProvider::EndFocusingOnObject()
+{
+	if (CurrentFocusedObject)
+	{
+		CurrentFocusedObject->OnEndFocusing();
+		OwnerController->HUDWidget->SetFocusedState(false);
+		CurrentFocusedObject = nullptr;
 	}
 }
 
