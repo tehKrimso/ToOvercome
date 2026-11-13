@@ -24,6 +24,7 @@ void UInteractionProvider::ReleaseHoldingObject()
 {
 	HoldingInteractable->Drop();
 	HoldingInteractable->OnInteractionEnd();
+	OwnerController->HUDWidget->SetHoldingObjectState(false);
 }
 
 
@@ -127,6 +128,7 @@ bool UInteractionProvider::TryToInteract()
 			{
 				HoldingInteractable = HitInteractable;
 				HoldingInteractable->Grab(HoldPoint);
+				OwnerController->HUDWidget->SetHoldingObjectState(true);
 			}
 			
 			return true;
@@ -147,6 +149,6 @@ bool UInteractionProvider::TryToAlternativeInteract()
 		return true;
 	}
 	
-	return true;
+	return false;
 }
 

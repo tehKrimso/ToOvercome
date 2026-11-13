@@ -8,6 +8,7 @@
 
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnFocusedStateChange, bool, IsFocused);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHoldingObjectStateChange, bool, IsFocused);
 /**
  * 
  */
@@ -19,18 +20,24 @@ class TOOVERCOME_API UToOvercome_UI : public UUserWidget
 protected:
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
 	bool PlayerIsFocusing;
+	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
+	bool PlayerHoldingObject;
 
 public:
 	
 	UPROPERTY(BlueprintAssignable, Category = "ToOvercome UI")
 	FOnFocusedStateChange OnFocusedStateChange;
 	
-	UPROPERTY(EditAnywhere,BlueprintReadOnly)
-	bool PlayerHoldingObject;
+	UPROPERTY(BlueprintAssignable, Category = "ToOvercome UI")
+    FOnHoldingObjectStateChange OnHoldingStateChange;
+	
+	
 	
 	UPROPERTY(VisibleDefaultsOnly,BlueprintReadOnly)
 	class APlayerInputInteractable* HoldingObject; 
 	
 	void SetFocusedState(bool NewFocusedSate);
+	void SetHoldingObjectState(bool NewHoldingSate);
 	
 };

@@ -12,3 +12,12 @@ void UToOvercome_UI::SetFocusedState(bool NewFocusedSate)
 	
 	OnFocusedStateChange.Broadcast(PlayerIsFocusing);
 }
+
+void UToOvercome_UI::SetHoldingObjectState(bool NewHoldingSate)
+{
+	if (PlayerHoldingObject == NewHoldingSate)
+		return;
+	
+	PlayerHoldingObject = NewHoldingSate;
+	OnHoldingStateChange.Broadcast(PlayerHoldingObject);
+}
