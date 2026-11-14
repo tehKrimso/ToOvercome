@@ -7,6 +7,7 @@
 #include "GameFramework/Actor.h"
 #include "InteractableBase.generated.h"
 
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnActivationStateChange, bool, IsActiveState);
 
 
@@ -25,7 +26,10 @@ protected:
 	virtual void BeginPlay() override;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	UStaticMeshComponent* Root;
+	class UBoxComponent* Root;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	UStaticMeshComponent* Mesh;
 	
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
 	bool IsActive = false;

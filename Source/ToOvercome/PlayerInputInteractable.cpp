@@ -3,6 +3,7 @@
 
 #include "PlayerInputInteractable.h"
 #include "PlayerFocus.h"
+#include "Components/BoxComponent.h"
 
 APlayerInputInteractable::APlayerInputInteractable()
 {

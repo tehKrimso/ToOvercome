@@ -8,12 +8,8 @@
 
 AInteractableTriggerZone::AInteractableTriggerZone()
 {
-	TriggerZone = CreateDefaultSubobject<UBoxComponent>(FName("TriggerZone"));
-	TriggerZone->SetupAttachment(Root);
-	
-	TriggerZone->OnComponentBeginOverlap.AddDynamic(this, &AInteractableTriggerZone::OnOverlapBegin);
-	TriggerZone->OnComponentEndOverlap.AddDynamic(this, &AInteractableTriggerZone::OnOverlapEnd);
-	
+	Root->OnComponentBeginOverlap.AddDynamic(this, &AInteractableTriggerZone::OnOverlapBegin);
+	Root->OnComponentEndOverlap.AddDynamic(this, &AInteractableTriggerZone::OnOverlapEnd);
 }
 
 void AInteractableTriggerZone::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
