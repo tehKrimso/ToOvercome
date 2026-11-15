@@ -16,12 +16,12 @@ void UPlayEffects::BeginPlay()
 	
 	if (!SoundEffect)
 	{
-		UE_LOG(LogTemp, Error, TEXT("No sound effect setup for PlayEffect component on %s!"), *GetOwner()->GetActorNameOrLabel());
+		UE_LOG(LogTemp, Warning, TEXT("No sound effect setup for PlayEffect component on %s!"), *GetOwner()->GetActorNameOrLabel());
 	}
 	
 	if (!VisualEffect)
 	{
-		UE_LOG(LogTemp, Error, TEXT("No visual effect setup for PlayEffect component on %s!"), *GetOwner()->GetActorNameOrLabel());
+		UE_LOG(LogTemp, Warning, TEXT("No visual effect setup for PlayEffect component on %s!"), *GetOwner()->GetActorNameOrLabel());
 	}
 }
 
@@ -37,10 +37,16 @@ void UPlayEffects::OnTriggerStateChange(bool IsActive)
 
 void UPlayEffects::PlaySound()
 {
+	if (!SoundEffect)
+		return;
+	
 	UGameplayStatics::PlaySoundAtLocation(GetWorld(), SoundEffect, GetOwner()->GetActorLocation());
 }
 
 void UPlayEffects::PlayVfx()
 {
+	if (!VisualEffect)
+		return;
+	
 	UNiagaraFunctionLibrary::SpawnSystemAtLocation(GetWorld(), VisualEffect, GetOwner()->GetActorLocation());
 }
