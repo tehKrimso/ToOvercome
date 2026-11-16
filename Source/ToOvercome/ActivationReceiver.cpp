@@ -33,6 +33,9 @@ void UActivationReceiver::BeginPlay()
 
 void UActivationReceiver::OnTriggerStateChange(bool IsActive)
 {
+	if (IsTriggered == IsActive)
+		return;
+	
 	UE_LOG(LogTemp, Display, TEXT("%s triggered from %s with value: %d"), *GetOwner()->GetActorNameOrLabel(), *Trigger->GetActorNameOrLabel(), IsActive);
 	IsTriggered = IsActive;
 	if (IsOneTimeActivation)
