@@ -35,12 +35,13 @@ void UMoveActivationReceiver::Move(float DeltaTime)
 void UMoveActivationReceiver::OnTriggerStateChange(bool IsActive)
 {
 	Super::OnTriggerStateChange(IsActive);
-	if (IsTriggered)
+	//if (IsTriggered)
+	if (CurrentTargetLocation == EndLocation)
 	{
-		CurrentTargetLocation = EndLocation;
+		CurrentTargetLocation = StartLocation;
 	}
 	else
 	{
-		CurrentTargetLocation = StartLocation;
+		CurrentTargetLocation = EndLocation;
 	}
 }
