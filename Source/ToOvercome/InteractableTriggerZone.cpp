@@ -8,8 +8,8 @@
 
 AInteractableTriggerZone::AInteractableTriggerZone()
 {
-	Root->OnComponentBeginOverlap.AddDynamic(this, &AInteractableTriggerZone::OnOverlapBegin);
-	Root->OnComponentEndOverlap.AddDynamic(this, &AInteractableTriggerZone::OnOverlapEnd);
+	BoxComp->OnComponentBeginOverlap.AddDynamic(this, &AInteractableTriggerZone::OnOverlapBegin);
+	BoxComp->OnComponentEndOverlap.AddDynamic(this, &AInteractableTriggerZone::OnOverlapEnd);
 }
 
 void AInteractableTriggerZone::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,

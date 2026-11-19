@@ -27,13 +27,6 @@ protected:
 	bool IsSingleActivation;
 
 public:
-	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	bool IsGrabbable;
-	
-	void Grab(USceneComponent* AttachmentPoint);
-	void Drop();
-	void ThrowWithImpulse(FVector Impulse);
-	
 	virtual void OnInteractionStart() override;
 	virtual void OnInteractionEnd() override;
 };

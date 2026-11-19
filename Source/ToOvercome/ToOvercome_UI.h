@@ -8,7 +8,7 @@
 
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnFocusedStateChange, bool, IsFocused);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHoldingObjectStateChange, bool, IsFocused);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHoldingObjectStateChange, bool, IsHoldingObject);
 /**
  * 
  */

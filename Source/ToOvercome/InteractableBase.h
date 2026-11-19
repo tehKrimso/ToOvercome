@@ -26,7 +26,10 @@ protected:
 	virtual void BeginPlay() override;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
-	class UBoxComponent* Root;
+	USceneComponent* Root;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	class UBoxComponent* BoxComp;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	UStaticMeshComponent* Mesh;

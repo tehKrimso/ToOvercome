@@ -2,7 +2,6 @@
 
 
 #include "InteractableBase.h"
-
 #include "Components/BoxComponent.h"
 
 // Sets default values
@@ -11,12 +10,15 @@ AInteractableBase::AInteractableBase()
  	// Set this actor to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	
-	Root = CreateDefaultSubobject<UBoxComponent>(FName("Root"));
+	
+	Root = CreateDefaultSubobject<USceneComponent>("Root");
 	SetRootComponent(Root);
 	
+	BoxComp = CreateDefaultSubobject<UBoxComponent>(FName("BoxComponent"));
+	BoxComp->SetupAttachment(Root);
+	
 	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(FName("Mesh"));
-	Mesh->SetupAttachment(Root);
-
+	Mesh->SetupAttachment(BoxComp);
 }
 
 // Called when the game starts or when spawned

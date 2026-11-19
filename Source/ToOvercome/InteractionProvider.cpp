@@ -6,6 +6,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "PlayerFocus.h"
 #include "PlayerInputInteractable.h"
+#include "PlayerGrabbableInteractable.h"
 #include "ToOvercomePlayerController.h"
 //#include "ToOvercome_UI.h"
 #include "Math/UnitConversion.h"
@@ -130,14 +131,21 @@ bool UInteractionProvider::TryToInteract()
 		{
 			HitInteractable->OnInteractionStart();
 			
-			if (!HoldingInteractable && HitInteractable->IsGrabbable)
+			return true;
+		}
+		
+		if (APlayerGrabbableInteractable* HitInteractable = Cast<APlayerGrabbableInteractable>(HitResult.GetActor()))
+		{
+			if (!HoldingInteractable)
 			{
 				HoldingInteractable = HitInteractable;
 				HoldingInteractable->Grab(HoldPoint);
 				OwnerController->HUDWidget->SetHoldingObjectState(true);
+				
+				HitInteractable->OnInteractionStart();
+				
+				return true;
 			}
-			
-			return true;
 		}
 	}
 	

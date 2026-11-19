@@ -3,29 +3,10 @@
 
 #include "PlayerInputInteractable.h"
 #include "PlayerFocus.h"
-#include "Components/BoxComponent.h"
 
 APlayerInputInteractable::APlayerInputInteractable()
 {
 	PlayerFocusComp = CreateDefaultSubobject<UPlayerFocus>("PlayerFocus");
-}
-
-void APlayerInputInteractable::Grab(USceneComponent* AttachmentPoint)
-{
-	Root->SetSimulatePhysics(false);
-	AttachToComponent(AttachmentPoint, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-}
-
-void APlayerInputInteractable::Drop()
-{
-	DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
-	Root->SetSimulatePhysics(true);
-}
-
-void APlayerInputInteractable::ThrowWithImpulse(FVector Impulse)
-{
-	UE_LOG(LogTemp, Warning, TEXT("ThrowWithImpulse"));
-	Root->AddImpulse(Impulse);
 }
 
 void APlayerInputInteractable::OnInteractionStart()
