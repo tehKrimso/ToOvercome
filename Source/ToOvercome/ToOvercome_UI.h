@@ -9,6 +9,7 @@
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnFocusedStateChange, bool, IsFocused);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnHoldingObjectStateChange, bool, IsHoldingObject);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnReadyToInteractStateChange, bool, IsReadyToInteract);
 /**
  * 
  */
@@ -22,6 +23,9 @@ protected:
 	bool PlayerIsFocusing;
 	
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
+	bool PlayerIsReadyToInteract;
+	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
 	bool PlayerHoldingObject;
 
 public:
@@ -32,6 +36,9 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "ToOvercome UI")
     FOnHoldingObjectStateChange OnHoldingStateChange;
 	
+	UPROPERTY(BlueprintAssignable, Category = "ToOvercome UI")
+	FOnReadyToInteractStateChange OnReadyToInteractStateChange;
+	
 	
 	
 	UPROPERTY(VisibleDefaultsOnly,BlueprintReadOnly)
@@ -39,5 +46,5 @@ public:
 	
 	void SetFocusedState(bool NewFocusedSate);
 	void SetHoldingObjectState(bool NewHoldingSate);
-	
+	void SetReadyToInteract(bool NewReadyToInteract);
 };

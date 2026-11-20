@@ -68,8 +68,24 @@ void UInteractionProvider::CheckPlayerFocus()
 	{
 		if (UPlayerFocus* PlayerFocusComponent = HitResult.GetActor()->FindComponentByClass<UPlayerFocus>())
 		{
-				
 			StartFocusingOnObject(PlayerFocusComponent);
+		}
+		
+		if (FVector::Distance(GetOwner()->GetActorLocation(), HitResult.ImpactPoint) < InteractionDistance)
+		{
+			UE_LOG(LogTemp, Display, TEXT("[InteractionProvider] Interaction distance Checked"));
+			
+			if (HitResult.GetActor()->IsA(AInteractableBase::StaticClass()) ||
+				HitResult.GetActor()->IsA(APlayerGrabbableInteractable::StaticClass()))
+			{
+				UE_LOG(LogTemp, Display, TEXT("[InteractionProvider] Allowed To Interact Actor"));
+				OwnerController->HUDWidget->SetReadyToInteract(true);
+			}
+		}
+		else
+		{
+			UE_LOG(LogTemp, Display, TEXT("[InteractionProvider] Allowed To Interact Actor FALSE!!!!!!!!!!!!!!"));
+			OwnerController->HUDWidget->SetReadyToInteract(false);
 		}
 	}
 	else
