@@ -26,9 +26,9 @@ protected:
 	UStaticMeshComponent* Mesh;
 
 public:
-	void Grab(USceneComponent* AttachmentPoint);
-	void Drop();
 	void ThrowWithImpulse(FVector Impulse);
+	
+	UBoxComponent* GetRoot();
 	
 	virtual void OnInteractionStart() override;
 	virtual void OnInteractionEnd() override;

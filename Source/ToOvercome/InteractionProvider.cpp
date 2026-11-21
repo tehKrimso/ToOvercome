@@ -10,6 +10,8 @@
 #include "ToOvercomePlayerController.h"
 //#include "ToOvercome_UI.h"
 #include "Math/UnitConversion.h"
+#include "PhysicsEngine/PhysicsHandleComponent.h"
+#include "Components/BoxComponent.h"
 
 // Sets default values for this component's properties
 UInteractionProvider::UInteractionProvider()
@@ -23,7 +25,7 @@ UInteractionProvider::UInteractionProvider()
 
 void UInteractionProvider::ReleaseHoldingObject()
 {
-	HoldingInteractable->Drop();
+	AttachmentPhysicsHandle->ReleaseComponent();
 	HoldingInteractable->OnInteractionEnd();
 	OwnerController->HUDWidget->SetHoldingObjectState(false);
 }
@@ -49,6 +51,14 @@ void UInteractionProvider::TickComponent(float DeltaTime, ELevelTick TickType, F
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 	
 	CheckPlayerFocus();
+	
+	if (HoldingInteractable)
+	{
+		AttachmentPhysicsHandle->SetTargetLocationAndRotation(
+		HoldPoint->GetComponentLocation(),
+		HoldPoint->GetComponentRotation()
+		);
+	}
 }
 
 void UInteractionProvider::CheckPlayerFocus()
@@ -114,9 +124,10 @@ void UInteractionProvider::EndFocusingOnObject()
 	}
 }
 
-void UInteractionProvider::SetHoldPoint(USceneComponent* HoldPointComp)
+void UInteractionProvider::SetHoldPoint(USceneComponent* HoldPointComp, UPhysicsHandleComponent* HoldingComponent)
 {
 	HoldPoint = HoldPointComp;
+	AttachmentPhysicsHandle = HoldingComponent;
 }
 
 bool UInteractionProvider::TryToInteract()
@@ -153,7 +164,14 @@ bool UInteractionProvider::TryToInteract()
 			if (!HoldingInteractable)
 			{
 				HoldingInteractable = HitInteractable;
-				HoldingInteractable->Grab(HoldPoint);
+				
+				AttachmentPhysicsHandle->GrabComponentAtLocationWithRotation(
+					HoldingInteractable->GetRoot(), 
+					NAME_None, 
+					HoldingInteractable->GetActorLocation(),
+					HoldingInteractable->GetActorRotation()
+					);
+				
 				OwnerController->HUDWidget->SetHoldingObjectState(true);
 				
 				HitInteractable->OnInteractionStart();

@@ -10,6 +10,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "ToOvercome.h"
 #include "InteractionProvider.h"
+#include "PhysicsEngine/PhysicsHandleComponent.h"
 
 
 AToOvercomeCharacter::AToOvercomeCharacter()
@@ -48,8 +49,10 @@ AToOvercomeCharacter::AToOvercomeCharacter()
 	HoldPoint = CreateDefaultSubobject<USceneComponent>(TEXT("HoldPoint"));
 	HoldPoint->SetupAttachment(FirstPersonCameraComponent);
 	
+	AttachmentHandler = CreateDefaultSubobject<UPhysicsHandleComponent>(TEXT("AttachmentHandler"));
+	
 	InteractionProvider = CreateDefaultSubobject<UInteractionProvider>(TEXT("Interaction Provider"));
-	InteractionProvider->SetHoldPoint(HoldPoint);
+	InteractionProvider->SetHoldPoint(HoldPoint, AttachmentHandler);
 }
 
 void AToOvercomeCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)

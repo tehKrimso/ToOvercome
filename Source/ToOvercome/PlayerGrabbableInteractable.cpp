@@ -17,30 +17,22 @@ APlayerGrabbableInteractable::APlayerGrabbableInteractable()
 	PlayerFocusComp = CreateDefaultSubobject<UPlayerFocus>("PlayerFocus");
 }
 
-void APlayerGrabbableInteractable::Grab(USceneComponent* AttachmentPoint)
-{
-	Root->SetSimulatePhysics(false);
-	AttachToComponent(AttachmentPoint, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
-}
-
-void APlayerGrabbableInteractable::Drop()
-{
-	DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
-	Root->SetSimulatePhysics(true);
-}
-
 void APlayerGrabbableInteractable::ThrowWithImpulse(FVector Impulse)
 {
-	UE_LOG(LogTemp, Warning, TEXT("ThrowWithImpulse"));
 	Root->AddImpulse(Impulse);
+}
+
+UBoxComponent* APlayerGrabbableInteractable::GetRoot()
+{
+	return Root;
 }
 
 void APlayerGrabbableInteractable::OnInteractionStart()
 {
-	UE_LOG(LogTemp, Display, TEXT("Interacting start with grabbable: %s"), *GetActorNameOrLabel());
+	
 }
 
 void APlayerGrabbableInteractable::OnInteractionEnd()
 {
-	UE_LOG(LogTemp, Display, TEXT("Interacting end with grabbable: %s"), *GetActorNameOrLabel());
+	
 }

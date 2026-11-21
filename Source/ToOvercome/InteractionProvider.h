@@ -27,6 +27,7 @@ protected:
 
 	class UPlayerFocus* CurrentFocusedObject;
 	USceneComponent* HoldPoint;
+	class UPhysicsHandleComponent* AttachmentPhysicsHandle;
 	
 	class APlayerGrabbableInteractable* HoldingInteractable; 
 	
@@ -39,7 +40,7 @@ public:
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 
-	void SetHoldPoint(USceneComponent* HoldPointComp);
+	void SetHoldPoint(USceneComponent* HoldPointComp, UPhysicsHandleComponent* HoldingComponent);
 	
 	UPROPERTY(EditAnywhere, Category ="Input")
 	float FocusingDistance = 1000.0f;
