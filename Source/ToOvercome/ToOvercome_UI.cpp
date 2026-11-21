@@ -24,10 +24,11 @@ void UToOvercome_UI::SetHoldingObjectState(bool NewHoldingSate)
 
 void UToOvercome_UI::SetReadyToInteract(bool NewReadyToInteract)
 {
-	UE_LOG(LogTemp, Display, TEXT("[UToOvercome_UI] SetReadyToInteract state to : %d"), NewReadyToInteract);
+
 	if (PlayerIsReadyToInteract == NewReadyToInteract)
 		return;
 	
+	UE_LOG(LogTemp, Warning, TEXT("[UToOvercome_UI] OnReadyToInteractStateChange broadcasting : %d"), NewReadyToInteract);
 	PlayerIsReadyToInteract = NewReadyToInteract;
 	OnReadyToInteractStateChange.Broadcast(PlayerIsReadyToInteract);
 }
