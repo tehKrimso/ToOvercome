@@ -29,12 +29,16 @@ protected:
 	USceneComponent* HoldPoint;
 	class UPhysicsHandleComponent* AttachmentPhysicsHandle;
 	
+	UPROPERTY(VisibleAnywhere)
 	class APlayerGrabbableInteractable* HoldingInteractable; 
 	
 	void CheckPlayerFocus();
 	
 	void StartFocusingOnObject(UPlayerFocus* PlayerFocus);
 	void EndFocusingOnObject();
+	
+	UFUNCTION()
+	void OnHoldingObjectDestruction(AActor* destructedActor);
 
 public:
 	// Called every frame
