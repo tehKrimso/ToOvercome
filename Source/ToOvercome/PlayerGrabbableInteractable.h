@@ -9,6 +9,8 @@
 /**
  * 
  */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnReleaseRequested);
+
 UCLASS()
 class TOOVERCOME_API APlayerGrabbableInteractable : public AActor, public IInteractable
 {
@@ -26,10 +28,15 @@ protected:
 	UStaticMeshComponent* Mesh;
 
 public:
+	UPROPERTY(BlueprintAssignable)
+	FOnReleaseRequested OnReleaseRequested;
+	
 	void ThrowWithImpulse(FVector Impulse);
 	
 	UBoxComponent* GetRoot();
 	
 	virtual void OnInteractionStart() override;
 	virtual void OnInteractionEnd() override;
+	
+	void RequestRelease();
 };

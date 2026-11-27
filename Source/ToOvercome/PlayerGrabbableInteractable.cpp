@@ -36,3 +36,10 @@ void APlayerGrabbableInteractable::OnInteractionEnd()
 {
 	
 }
+
+void APlayerGrabbableInteractable::RequestRelease()
+{
+	if (OnReleaseRequested.IsBound())
+		OnReleaseRequested.Broadcast();
+	
+}
