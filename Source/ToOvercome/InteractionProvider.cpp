@@ -124,14 +124,11 @@ void UInteractionProvider::EndFocusingOnObject()
 	}
 }
 
-void UInteractionProvider::OnHoldingObjectDestruction(AActor* destructedActor)
+void UInteractionProvider::OnHoldingObjectDestruction()
 {
-	if (destructedActor == HoldingInteractable)
-	{
-		HoldingInteractable->OnDestroyed.RemoveAll(this);
-		ReleaseHoldingObject();
-		HoldingInteractable = nullptr;
-	}
+	HoldingInteractable->OnReleaseRequested.RemoveAll(this);
+	ReleaseHoldingObject();
+	HoldingInteractable = nullptr;
 }
 
 void UInteractionProvider::SetHoldPoint(USceneComponent* HoldPointComp, UPhysicsHandleComponent* HoldingComponent)
@@ -176,7 +173,7 @@ bool UInteractionProvider::TryToInteract()
 			{
 				HoldingInteractable = HitInteractable;
 				
-				HoldingInteractable->OnDestroyed.AddDynamic(this, &UInteractionProvider::OnHoldingObjectDestruction);
+				HoldingInteractable->OnReleaseRequested.AddDynamic(this, &UInteractionProvider::OnHoldingObjectDestruction);
 				
 				AttachmentPhysicsHandle->GrabComponentAtLocationWithRotation(
 					HoldingInteractable->GetRoot(), 

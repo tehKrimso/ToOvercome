@@ -38,5 +38,6 @@ public:
 	virtual void OnInteractionStart() override;
 	virtual void OnInteractionEnd() override;
 	
+	UFUNCTION(BlueprintCallable)
 	void RequestRelease();
 };

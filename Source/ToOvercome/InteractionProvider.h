@@ -38,7 +38,7 @@ protected:
 	void EndFocusingOnObject();
 	
 	UFUNCTION()
-	void OnHoldingObjectDestruction(AActor* destructedActor);
+	void OnHoldingObjectDestruction();
 
 public:
 	// Called every frame
