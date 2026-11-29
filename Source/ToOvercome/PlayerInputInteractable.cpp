@@ -14,7 +14,12 @@ void APlayerInputInteractable::OnInteractionStart()
 	if (!IsInteractionAllowed)
 		return;
 	
-	Super::OnInteractionStart();
+	IsActive = !IsActive;
+	
+	if (OnActivationStateChange.IsBound())
+	{
+		OnActivationStateChange.Broadcast(IsActive);
+	}
 	
 	if (IsSingleActivation)
 	{
