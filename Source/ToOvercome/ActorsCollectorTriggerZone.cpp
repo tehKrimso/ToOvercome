@@ -39,8 +39,11 @@ void AActorsCollectorTriggerZone::OnOverlapBegin(UPrimitiveComponent* Overlapped
 void AActorsCollectorTriggerZone::OnOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
+	
 	if (OtherActor->ActorHasTag(AcceptableTag))
 	{
+		UE_LOG(LogTemp, Warning, TEXT("[AActorsCollectorTriggerZone] OnOverlapEnd"));
+		
 		if (WithDestruction)
 			return;
 		//in Super decrement and check if interaction actors is 0 logic
