@@ -7,8 +7,6 @@
 
 AActorsCollectorTriggerZone::AActorsCollectorTriggerZone()
 {
-	BoxComp->OnComponentBeginOverlap.AddDynamic(this, &AActorsCollectorTriggerZone::OnOverlapBegin);
-	BoxComp->OnComponentEndOverlap.AddDynamic(this, &AActorsCollectorTriggerZone::OnOverlapEnd);
 }
 
 void AActorsCollectorTriggerZone::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
