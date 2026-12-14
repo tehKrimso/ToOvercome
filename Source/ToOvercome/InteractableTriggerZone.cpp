@@ -15,14 +15,14 @@ AInteractableTriggerZone::AInteractableTriggerZone()
 void AInteractableTriggerZone::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-	UE_LOG(LogTemp, Warning, TEXT("[AInteractableTriggerZone] overlap begin on %s"), *GetActorNameOrLabel());
+	UE_LOG(LogTemp, Warning, TEXT("[OverlapTest] overlap begin on %s"), *GetActorNameOrLabel());
 	OnInteractionStart();
 }
 
 void AInteractableTriggerZone::OnOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex)
 {
-	UE_LOG(LogTemp, Warning, TEXT("[AInteractableTriggerZone] overlap end on %s"), *GetActorNameOrLabel());
+	UE_LOG(LogTemp, Warning, TEXT("[OverlapTest] overlap end on %s"), *GetActorNameOrLabel());
 	OnInteractionEnd();
 }
 
