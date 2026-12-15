@@ -2,6 +2,7 @@
 
 
 #include "DestructionTriggerZone.h"
+#include "PlayerGrabbableInteractable.h"
 
 void ADestructionTriggerZone::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
@@ -9,6 +10,18 @@ void ADestructionTriggerZone::OnOverlapBegin(UPrimitiveComponent* OverlappedComp
 	if (OtherActor->ActorHasTag(AcceptableTag))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[OverlapTest] destruction overlap start on %s"), *GetActorNameOrLabel());
+		OnInteractionStart();
+		
+		
+		if (APlayerGrabbableInteractable* PlayerGrabbable = Cast<APlayerGrabbableInteractable>(OtherActor))
+		{
+			PlayerGrabbable->RequestRelease();
+		}
+		
+		if (WithDestruction)
+		{
+			OtherActor->Destroy();
+		}
 	}
 	
 	//Super::OnOverlapBegin(OverlappedComponent, OtherActor, OtherComp, OtherBodyIndex, bFromSweep, SweepResult);
@@ -20,6 +33,7 @@ void ADestructionTriggerZone::OnOverlapEnd(UPrimitiveComponent* OverlappedCompon
 	if (OtherActor->ActorHasTag(AcceptableTag))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[OverlapTest] destruction overlap end on %s"), *GetActorNameOrLabel());
+		OnInteractionEnd();
 	}
 	
 	//Super::OnOverlapEnd(OverlappedComponent, OtherActor, OtherComp, OtherBodyIndex);
@@ -28,9 +42,31 @@ void ADestructionTriggerZone::OnOverlapEnd(UPrimitiveComponent* OverlappedCompon
 void ADestructionTriggerZone::OnInteractionStart()
 {
 	//Super::OnInteractionStart();
+	InteractionActorsCount++;
+	
+	if (InteractionActorsCount >= ActorsToActivate)
+	{
+		IsActive = true;
+	
+		if (OnActivationStateChange.IsBound()) //Separate function?
+		{
+			OnActivationStateChange.Broadcast(IsActive);
+		}
+	}
 }
 
 void ADestructionTriggerZone::OnInteractionEnd()
 {
 	//Super::OnInteractionEnd();
+	InteractionActorsCount--;
+	
+	if (InteractionActorsCount < ActorsToActivate)
+	{
+		IsActive = false;
+	
+		if (OnActivationStateChange.IsBound()) //Separate function?
+		{
+			OnActivationStateChange.Broadcast(IsActive);
+		}
+	}
 }

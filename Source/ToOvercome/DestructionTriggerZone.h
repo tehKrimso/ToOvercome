@@ -22,6 +22,12 @@ protected:
 	
 	virtual void OnOverlapEnd(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex) override;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	int ActorsToActivate;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadOnly)
+	bool WithDestruction;
+	
 public:
 	virtual void OnInteractionStart() override;
 	virtual void OnInteractionEnd() override;
