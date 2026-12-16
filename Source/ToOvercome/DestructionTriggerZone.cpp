@@ -12,14 +12,13 @@ void ADestructionTriggerZone::OnOverlapBegin(UPrimitiveComponent* OverlappedComp
 		UE_LOG(LogTemp, Warning, TEXT("[OverlapTest] destruction overlap start on %s"), *GetActorNameOrLabel());
 		OnInteractionStart();
 		
-		
-		if (APlayerGrabbableInteractable* PlayerGrabbable = Cast<APlayerGrabbableInteractable>(OtherActor))
-		{
-			PlayerGrabbable->RequestRelease();
-		}
-		
 		if (WithDestruction)
 		{
+			if (APlayerGrabbableInteractable* PlayerGrabbable = Cast<APlayerGrabbableInteractable>(OtherActor))
+			{
+				PlayerGrabbable->RequestRelease();
+			}
+			
 			OtherActor->Destroy();
 		}
 	}
@@ -33,6 +32,9 @@ void ADestructionTriggerZone::OnOverlapEnd(UPrimitiveComponent* OverlappedCompon
 	if (OtherActor->ActorHasTag(AcceptableTag))
 	{
 		UE_LOG(LogTemp, Warning, TEXT("[OverlapTest] destruction overlap end on %s"), *GetActorNameOrLabel());
+		if (WithDestruction && OtherActor->IsActorBeingDestroyed())
+			return;
+		
 		OnInteractionEnd();
 	}
 	
