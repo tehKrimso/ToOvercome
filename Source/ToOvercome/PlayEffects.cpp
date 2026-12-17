@@ -25,9 +25,9 @@ void UPlayEffects::BeginPlay()
 	}
 }
 
-void UPlayEffects::OnTriggerStateChange(bool IsActive)
+void UPlayEffects::OnTriggerStateChange(AInteractableBase* ActivatedTrigger, bool IsActive)
 {
-	Super::OnTriggerStateChange(IsActive);
+	Super::OnTriggerStateChange(ActivatedTrigger, IsActive);
 	
 	//SeparateEffects for start or end?
 	PlaySound();

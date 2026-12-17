@@ -42,7 +42,7 @@ void AInteractableBase::OnInteractionStart()
 	
 	if (OnActivationStateChange.IsBound()) //Separate function?
 	{
-		OnActivationStateChange.Broadcast(IsActive);
+		OnActivationStateChange.Broadcast(this, IsActive);
 	}
 }
 
@@ -53,7 +53,7 @@ void AInteractableBase::OnInteractionEnd()
 	
 	if (OnActivationStateChange.IsBound())
 	{
-		OnActivationStateChange.Broadcast(IsActive);
+		OnActivationStateChange.Broadcast(this, IsActive);
 	}
 }
 

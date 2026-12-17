@@ -8,7 +8,7 @@
 #include "InteractableBase.generated.h"
 
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnActivationStateChange, bool, IsActiveState);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnActivationStateChange, AInteractableBase*, Trigger ,bool, IsActiveState);
 
 
 UCLASS()

@@ -26,7 +26,7 @@ protected:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
 	
 
-	virtual void OnTriggerStateChange(bool IsActive) override;
+	virtual void OnTriggerStateChange(AInteractableBase* ActivatedTrigger, bool IsActive) override;
 	
 public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)

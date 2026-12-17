@@ -31,8 +31,11 @@ void UActivationReceiver::BeginPlay()
 }
 
 
-void UActivationReceiver::OnTriggerStateChange(bool IsActive)
+void UActivationReceiver::OnTriggerStateChange(AInteractableBase* ActivatedTrigger, bool IsActive)
 {
+	if (Trigger != ActivatedTrigger)
+		return;
+	
 	if (IsTriggered == IsActive)
 		return;
 	

@@ -52,7 +52,7 @@ void ADestructionTriggerZone::OnInteractionStart()
 	
 		if (OnActivationStateChange.IsBound()) //Separate function?
 		{
-			OnActivationStateChange.Broadcast(IsActive);
+			OnActivationStateChange.Broadcast(this, IsActive);
 		}
 	}
 }
@@ -68,7 +68,7 @@ void ADestructionTriggerZone::OnInteractionEnd()
 	
 		if (OnActivationStateChange.IsBound()) //Separate function?
 		{
-			OnActivationStateChange.Broadcast(IsActive);
+			OnActivationStateChange.Broadcast(this, IsActive);
 		}
 	}
 }

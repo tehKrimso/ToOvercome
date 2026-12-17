@@ -34,9 +34,9 @@ void URotationActivationReceiver::Rotate(float DeltaTime)
 	}
 }
 
-void URotationActivationReceiver::OnTriggerStateChange(bool IsActive)
+void URotationActivationReceiver::OnTriggerStateChange(AInteractableBase* ActivatedTrigger, bool IsActive)
 {
-	Super::OnTriggerStateChange(IsActive);
+	Super::OnTriggerStateChange(ActivatedTrigger,IsActive);
 	if (CurrentTargetRotation.Equals(EndRotation))
 	{
 		CurrentTargetRotation = StartRotation;

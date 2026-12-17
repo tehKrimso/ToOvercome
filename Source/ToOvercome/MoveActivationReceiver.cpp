@@ -32,9 +32,9 @@ void UMoveActivationReceiver::Move(float DeltaTime)
 	}
 }
 
-void UMoveActivationReceiver::OnTriggerStateChange(bool IsActive)
+void UMoveActivationReceiver::OnTriggerStateChange(AInteractableBase* ActivatedTrigger,bool IsActive)
 {
-	Super::OnTriggerStateChange(IsActive);
+	Super::OnTriggerStateChange(ActivatedTrigger, IsActive);
 	//if (IsTriggered)
 	if (CurrentTargetLocation == EndLocation)
 	{

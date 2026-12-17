@@ -35,6 +35,6 @@ protected:
 	void PlaySound();
 	void PlayVfx();
 	
-	virtual void OnTriggerStateChange(bool IsActive) override;
+	virtual void OnTriggerStateChange(AInteractableBase* ActivatedTrigger, bool IsActive) override;
 	
 };

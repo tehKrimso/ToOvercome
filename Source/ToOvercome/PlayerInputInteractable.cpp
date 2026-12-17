@@ -18,7 +18,7 @@ void APlayerInputInteractable::OnInteractionStart()
 	
 	if (OnActivationStateChange.IsBound())
 	{
-		OnActivationStateChange.Broadcast(IsActive);
+		OnActivationStateChange.Broadcast(this, IsActive);
 	}
 	
 	if (IsSingleActivation)
