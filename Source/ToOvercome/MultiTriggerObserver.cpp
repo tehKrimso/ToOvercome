@@ -64,7 +64,16 @@ void UMultiTriggerObserver::OnTriggerStateChange(AInteractableBase* ActivatedTri
 	
 	if (CurrentActivationCount >= TriggerCountToActivate)
 	{
-		IsTriggered = IsActive;
+		if (!IsTriggered)
+		{
+			IsTriggered = true;
+			if (OnActivationStateChange.IsBound())
+			{
+				OnActivationStateChange.Broadcast(this, IsTriggered);
+			}
+		}
+			
+		
 		if (IsOneTimeActivation)
 		{
 			for (AInteractableBase* Trigger : Triggers)
@@ -73,7 +82,22 @@ void UMultiTriggerObserver::OnTriggerStateChange(AInteractableBase* ActivatedTri
 			}
 			TriggersStateMap.Empty();
 		}
+		
+		
 	}
+	else
+	{
+		if (IsTriggered)
+		{
+			IsTriggered = false;
+			if (OnActivationStateChange.IsBound())
+			{
+				OnActivationStateChange.Broadcast(this, IsTriggered);
+			}
+		}
+	}
+	
+	
 	
 	
 }

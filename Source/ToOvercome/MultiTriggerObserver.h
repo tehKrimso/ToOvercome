@@ -6,7 +6,7 @@
 #include "Components/ActorComponent.h"
 #include "MultiTriggerObserver.generated.h"
 
-
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnMultiTriggerActivation, UMultiTriggerObserver*, MultiTrigger ,bool, IsActiveState);
 UCLASS( ClassGroup=(MultiTriggerObserver), meta=(BlueprintSpawnableComponent) )
 class TOOVERCOME_API UMultiTriggerObserver : public UActorComponent
 {
@@ -44,6 +44,7 @@ private:
 public:	
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
-
-		
+	
+	UPROPERTY(VisibleAnywhere, BlueprintAssignable)
+	FOnMultiTriggerActivation OnActivationStateChange;
 };
