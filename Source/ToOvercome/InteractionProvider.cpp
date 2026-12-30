@@ -25,6 +25,7 @@ UInteractionProvider::UInteractionProvider()
 
 void UInteractionProvider::ReleaseHoldingObject()
 {
+	HoldingInteractable->OnReleaseRequested.RemoveAll(this);
 	AttachmentPhysicsHandle->ReleaseComponent();
 	HoldingInteractable->OnInteractionEnd();
 	OwnerController->HUDWidget->SetHoldingObjectState(false);
@@ -126,7 +127,6 @@ void UInteractionProvider::EndFocusingOnObject()
 
 void UInteractionProvider::OnHoldingObjectDestruction()
 {
-	HoldingInteractable->OnReleaseRequested.RemoveAll(this);
 	ReleaseHoldingObject();
 	HoldingInteractable = nullptr;
 }
